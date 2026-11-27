@@ -1,4 +1,4 @@
-// Karthik Rasamsetti — QA Automation → AI Engineer Portfolio
+// Karthik Rasamsetti — SDET, Performance & AI Quality Engineer Portfolio
 // Engineering-log aesthetic: monospace + grotesk, ASCII rules, live test runner.
 
 const { useState, useEffect, useRef, useMemo } = React;
@@ -22,7 +22,7 @@ const TEST_SUITE = [
   { file: "search.spec.ts", name: "returns ranked results for typo query", ms: 384 },
   { file: "agent.spec.ts", name: "LLM agent retries on rate-limit", ms: 1247 },
   { file: "agent.spec.ts", name: "agent halts on hallucinated tool call", ms: 892 },
-  { file: "perf.k6.js", name: "p95 latency under 250ms @ 1k vus", ms: 2103 },
+  { file: "perf.k6.js", name: "p95 latency under 250ms @ 2.5x peak load", ms: 2103 },
 ];
 
 function TestRunner({ accent }) {
@@ -212,7 +212,13 @@ function PerfGraph({ accent }) {
 // ──────────────────────────────────────────────────────────────────────
 // HERO
 // ──────────────────────────────────────────────────────────────────────
-function Hero({ accent, variant }) {
+const HERO_WIDGETS = [
+  { key: "test-runner", label: "playwright" },
+  { key: "agent", label: "ai agent" },
+  { key: "perf", label: "k6 perf" },
+];
+
+function Hero({ accent, variant, onSelectVariant }) {
   const widget = variant === "agent" ? <AgentLog accent={accent} />
     : variant === "perf" ? <PerfGraph accent={accent} />
       : <TestRunner accent={accent} />;
@@ -226,9 +232,9 @@ function Hero({ accent, variant }) {
           </div>
           <div className="meta-row">
             <span className="meta-dot" style={{ background: accent }} />
-            <span className="meta-text">QA · Automation · {new Date().getFullYear()}</span>
+            <span className="meta-text">SDET · Performance · AI · {new Date().getFullYear()}</span>
             <span className="meta-sep">/</span>
-            <span className="meta-text">available for AI engineering roles</span>
+            <span className="meta-text">open to SDET &amp; AI engineering roles</span>
           </div>
           <h1 className="hero-h">
             <span className="muted">Hi, I'm</span> Karthik Rasamsetti
@@ -238,8 +244,8 @@ function Hero({ accent, variant }) {
             <span className="hero-em" style={{ color: accent }}>QA &amp; AI</span>.
           </h1>
           <p className="hero-sub">
-            3+ years writing automation that catches what humans miss. Now teaching agents
-            to do the same — Playwright, k6, and a growing stack of LLM tooling.
+            4 years building scalable UI, API, mobile, and performance automation. Now
+            developing AI-driven testing agents — Playwright, k6, Appium, and LangGraph.
           </p>
           <div className="cta-row">
             <a className="btn primary" href="#projects" style={{ "--accent": accent }}>
@@ -252,15 +258,35 @@ function Hero({ accent, variant }) {
             <a className="btn ghost" href="#contact">contact</a>
           </div>
           <div className="hero-stats">
-            <div><strong>3+</strong><span>years QA automation</span></div>
-            <div><strong>40k+</strong><span>tests authored / shipped</span></div>
-            <div><strong>~70%</strong><span>manual regression cut</span></div>
-            <div><strong>1k vus</strong><span>k6 perf suites</span></div>
+            <div><strong>4 yrs</strong><span>QA, perf &amp; AI</span></div>
+            <div><strong>~60%</strong><span>manual regression cut</span></div>
+            <div><strong>~2.5×</strong><span>peak load validated</span></div>
+            <div><strong>~50%</strong><span>automation coverage lift</span></div>
           </div>
         </div>
         <div className="hero-right">
+          <div
+            className="proj-filters"
+            role="tablist"
+            aria-label="Switch live demo widget"
+            style={{ justifyContent: "flex-end", marginBottom: "10px" }}
+          >
+            {HERO_WIDGETS.map(w => (
+              <button
+                key={w.key}
+                type="button"
+                role="tab"
+                aria-selected={variant === w.key}
+                className={`chip ${variant === w.key ? "active" : ""}`}
+                onClick={() => onSelectVariant(w.key)}
+                style={variant === w.key ? { "--accent": accent } : {}}
+              >
+                {w.label}
+              </button>
+            ))}
+          </div>
           {widget}
-          <div className="ascii-rule">└─── live · streams a fresh suite every few seconds ───┘</div>
+          <div className="ascii-rule">└─── live · switch modes above or watch it stream ───┘</div>
         </div>
       </div>
     </section>
@@ -293,20 +319,21 @@ function About() {
       <div className="about-grid">
         <div className="about-prose">
           <p className="lead">
-            I'm a QA automation engineer who got tired of writing the same selectors over and over —
-            so I started looking at what comes next. <em>Agents that read the UI like a person does.
-              LLMs that draft test cases from a PR diff. Self-healing locators.</em>
+            I'm an SDET &amp; Performance Engineer who got tired of brittle scripts and repetitive
+            triage — so I started building what comes next. <em>Agents that draft load test plans,
+              Graph RAG pipelines that ground test cases in real project context, and self-healing automation.</em>
           </p>
           <p>
-            For three years I've built end-to-end frameworks in Playwright, Selenium, and WebdriverIO,
-            wired them into Jenkins pipelines, and pushed services through k6 until they tell us where
-            they break. The work I'm proudest of isn't a passing suite — it's the one that surfaced
-            a race condition production had been hiding for six months.
+            Over the past four years, I've collaborated with engineering teams across logistics,
+            fintech/insurance, and event management to build end-to-end UI, API, mobile, and database
+            frameworks using Playwright, Selenium, Appium, and BrowserStack, wire them into Azure DevOps
+            and CircleCI pipelines, and validate peak-traffic readiness with k6 and Grafana.
           </p>
           <p>
-            Now I'm spending nights on <span className="hl">LangGraph</span>, <span className="hl">RAG pipelines</span>,
-            and what it takes to make an LLM a reliable teammate. The next decade of testing
-            looks different. I'd like to be the one writing it.
+            Now I'm focused on <span className="hl">LangGraph</span>, <span className="hl">Graph RAG</span>,
+            and autonomous performance testing — including developing a Performance Agent for Feuji's
+            QualiBrix platform. The next decade of quality engineering looks different, and I want to
+            help build it.
           </p>
           <blockquote className="about-quote">
             "AI will not replace testers — but testers using AI will replace testers who don't."
@@ -314,9 +341,9 @@ function About() {
         </div>
         <aside className="about-card">
           <div className="card-row"><span>location</span><strong>Hyderabad, IN</strong></div>
-          <div className="card-row"><span>role</span><strong>QA Automation Engineer</strong></div>
-          <div className="card-row"><span>focus</span><strong>AI-driven QA · Agentic RAG</strong></div>
-          <div className="card-row"><span>stack</span><strong>Java · JS · Python · k6</strong></div>
+          <div className="card-row"><span>role</span><strong>SDET &amp; Performance Engineer</strong></div>
+          <div className="card-row"><span>focus</span><strong>AI-driven QA · Graph RAG · k6</strong></div>
+          <div className="card-row"><span>stack</span><strong>Python · Java · JS · Playwright</strong></div>
           <div className="card-row"><span>open to</span><strong>AI Eng · SDET · QA-AI</strong></div>
           <div className="card-row last"><span>status</span><strong className="status-live">● available</strong></div>
         </aside>
@@ -330,45 +357,44 @@ function About() {
 // ──────────────────────────────────────────────────────────────────────
 const SKILL_GROUPS = [
   {
-    label: "automation", items: [
+    label: "automation & mobile", items: [
       { name: "Playwright", level: 92 },
-      { name: "Selenium", level: 88 },
-      { name: "WebdriverIO", level: 80 },
-      { name: "Karate DSL (API)", level: 78 },
-      { name: "Cypress", level: 65 },
+      { name: "Selenium & WebdriverIO", level: 88 },
+      { name: "Appium & BrowserStack", level: 82 },
+      { name: "Pytest / TestNG / BDD", level: 84 },
+      { name: "REST Assured / Karate DSL", level: 80 },
     ]
   },
   {
     label: "languages", items: [
-      { name: "JavaScript / TypeScript", level: 90 },
-      { name: "Java", level: 85 },
-      { name: "Python", level: 72 },
-      { name: "SQL", level: 70 },
+      { name: "Python", level: 84 },
+      { name: "Java", level: 86 },
+      { name: "JavaScript / TypeScript", level: 88 },
+      { name: "SQL (MySQL / PostgreSQL)", level: 78 },
     ]
   },
   {
     label: "performance", items: [
-      { name: "k6", level: 86 },
-      { name: "JMeter", level: 65 },
-      { name: "WebLoad", level: 60 },
+      { name: "k6", level: 90 },
+      { name: "Grafana & Prometheus", level: 80 },
+      { name: "WebLOAD", level: 72 },
     ]
   },
   {
-    label: "devops", items: [
-      { name: "Jenkins", level: 84 },
-      { name: "GitHub Actions", level: 78 },
-      { name: "Docker", level: 70 },
-      { name: "Allure / reporting", level: 75 },
-      { name: "CircleCI", level: 60 },
+    label: "ci/cd & devops", items: [
+      { name: "Azure DevOps", level: 84 },
+      { name: "GitHub Actions / GitLab CI", level: 82 },
+      { name: "CircleCI & Jenkins", level: 80 },
+      { name: "Docker & Allure Reporting", level: 76 },
     ]
   },
   {
-    label: "ai · building", items: [
-      { name: "LLMs (OpenAI, Claude, Groq)", level: 74 },
-      { name: "LangGraph / multi-agent", level: 70 },
-      { name: "RAG pipelines", level: 68 },
-      { name: "LLM eval (DeepEval/RAGAS)", level: 66 },
-      { name: "Prompt engineering", level: 72 },
+    label: "ai in quality eng", items: [
+      { name: "LangGraph & Multi-Agent", level: 82 },
+      { name: "Graph RAG & Agentic RAG", level: 80 },
+      { name: "LLMs (Gemini, Claude, OpenAI, Groq)", level: 82 },
+      { name: "LLM Eval (DeepEval / RAGAS)", level: 74 },
+      { name: "Prompt Engineering", level: 80 },
     ]
   },
 ];
@@ -404,9 +430,21 @@ function Skills({ accent }) {
 }
 
 // ──────────────────────────────────────────────────────────────────────
-// PROJECTS (GitHub-style cards, mocked)
+// PROJECTS (GitHub-style cards)
 // ──────────────────────────────────────────────────────────────────────
 const PROJECTS = [
+  {
+    name: "perfagent",
+    desc: "An AI-driven performance testing agent web application that drafts load test plans from requirements, generates executable k6 scripts, runs load tests, and outputs diagnostic threshold reports. Built to streamline end-to-end performance testing workflows with agentic orchestration.",
+    tech: ["Python", "LangGraph", "k6", "FastAPI", "Gemini", "React"],
+    tags: ["ai", "performance"],
+    stars: 0, forks: 0, lang: "Python", langColor: "#3572a5",
+    impact: "requirements → load test plan → k6 script → diagnostic report in one agentic loop",
+    url: "https://github.com/karthikrasamsetti/perfagent",
+    featured: true,
+    pinned: true,
+    fresh: true,
+  },
   {
     name: "budgetflow",
     desc: "A full-stack personal budget planner with an AI assistant. Track income and expenses, set category budgets with threshold alerts, manage recurring transactions, and talk to an assistant that adds transactions from plain English (\"spent 500 on transport today\"), answers spending questions over your own data via tool-calling, auto-categorizes, and writes monthly insights. Built on a clean layered architecture where the AI tools call the exact same service layer the API does — one code path, tested once. A swappable multi-provider AI layer (Groq / Gemini / HuggingFace) sits behind a factory pattern, with per-call observability (tokens, latency, cost) logged to power a usage view, and persisted chat sessions for multi-turn memory. Deliberately no LangGraph or vector DB — the assistant is three separable jobs behind a thin intent router, and SQL answers every spending question exactly.",
@@ -416,6 +454,7 @@ const PROJECTS = [
     impact: "plain English → a categorized transaction, and a question → a real answer from your own spending — full-stack, observable, and deployed",
     url: "https://github.com/karthikrasamsetti/budgetflow",
     demo: "https://budgetflow-nine-zeta.vercel.app",
+    featured: true,
     pinned: true,
     fresh: true,
   },
@@ -428,6 +467,7 @@ const PROJECTS = [
     impact: "a medical document → a calm, plain-language explanation your parents can read or hear in their own language — full-stack and deployed",
     url: "https://github.com/karthikrasamsetti/mediclear",
     demo: "https://mediclear-mu.vercel.app",
+    featured: true,
     pinned: true,
     fresh: true,
   },
@@ -439,6 +479,7 @@ const PROJECTS = [
     stars: 0, forks: 0, lang: "Python", langColor: "#3572a5",
     impact: "user story → validated, executed browser test with a pass/bug/flaky verdict — end to end, human-in-the-loop only when the story is too vague",
     url: "https://github.com/karthikrasamsetti/qa-engine",
+    featured: true,
     pinned: true,
     fresh: true,
   },
@@ -450,8 +491,20 @@ const PROJECTS = [
     stars: 0, forks: 0, lang: "Python", langColor: "#3572a5",
     impact: "first-pass diagnosis of nightly red tests so engineers only make the final call — never edits code or files tickets",
     url: "https://github.com/karthikrasamsetti/diagnostician",
+    featured: true,
     pinned: true,
     fresh: true,
+  },
+  {
+    name: "playwright_UTAF",
+    desc: "Universal Test Automation Framework — Page Object Model with parallel sharding, Allure reporting, Docker support, Grafana dashboards for test metrics, and CI/CD across GitHub Actions, Azure Pipelines, and Jenkins.",
+    tech: ["JavaScript", "Playwright", "Docker", "Jenkins", "GitHub Actions", "Grafana"],
+    tags: ["automation"],
+    stars: 2, forks: 0, lang: "JavaScript", langColor: "#f1e05a",
+    impact: "multi-platform CI with real-time test dashboards",
+    url: "https://github.com/karthikrasamsetti/playwright_UTAF",
+    featured: true,
+    pinned: true,
   },
   {
     name: "ai-sql-assistant",
@@ -485,34 +538,17 @@ const PROJECTS = [
   },
   {
     name: "rag-eval-platform",
-
     desc: "Production-grade RAG evaluation platform that benchmarks retrieval-augmented generation systems using RAGAS, G-Eval, and DeepEval in a unified pipeline. Supports document ingestion (PDF/URL/Text), ChromaDB retrieval, LLM generation, and automated evaluation with a single API call. Includes LangSmith tracing, Factory-pattern LLM abstraction, FastAPI backend, and Streamlit dashboard with live eval metrics.",
-
     tech: ["Python", "LangChain", "OpenAI", "Anthropic", "ChromaDB", "RAGAS", "DeepEval", "LangSmith", "FastAPI", "Streamlit"],
-
     tags: ["ai", "rag", "evaluation", "llm"],
-
     stars: 1,
     forks: 0,
     lang: "Python",
     langColor: "#3572a5",
-
     impact: "diagnosed retrieval precision drop (1.0 → 0.75) and hallucination spike (0.0 → 0.25) using multi-framework eval — fixed via chunk tuning + prompt grounding, improving reliability on mixed-document queries",
-
     url: "https://github.com/karthikrasamsetti/rag-eval-platform",
-
     pinned: true,
     fresh: true,
-  },
-  {
-    name: "playwright_UTAF",
-    desc: "Universal Test Automation Framework — Page Object Model with parallel sharding, Allure reporting, Docker support, Grafana dashboards for test metrics, and CI/CD across GitHub Actions, Azure Pipelines, and Jenkins.",
-    tech: ["JavaScript", "Playwright", "Docker", "Jenkins", "GitHub Actions", "Grafana"],
-    tags: ["automation"],
-    stars: 2, forks: 0, lang: "JavaScript", langColor: "#f1e05a",
-    impact: "multi-platform CI with real-time test dashboards",
-    url: "https://github.com/karthikrasamsetti/playwright_UTAF",
-    pinned: true,
   },
   {
     name: "k6_premotheus_grafana",
@@ -575,6 +611,7 @@ const PROJECTS = [
 ];
 
 const FILTERS = [
+  { key: "featured", label: "featured" },
   { key: "all", label: "all" },
   { key: "automation", label: "automation" },
   { key: "performance", label: "performance" },
@@ -582,8 +619,18 @@ const FILTERS = [
 ];
 
 function Projects({ accent }) {
-  const [filter, setFilter] = useState("all");
-  const visible = filter === "all" ? PROJECTS : PROJECTS.filter(p => p.tags.includes(filter));
+  const [filter, setFilter] = useState("featured");
+  const visible = filter === "featured"
+    ? PROJECTS.filter(p => p.featured)
+    : filter === "all"
+      ? PROJECTS
+      : PROJECTS.filter(p => p.tags.includes(filter));
+
+  const countFor = (key) => {
+    if (key === "featured") return PROJECTS.filter(p => p.featured).length;
+    if (key === "all") return PROJECTS.length;
+    return PROJECTS.filter(p => p.tags.includes(key)).length;
+  };
 
   return (
     <section className="section">
@@ -598,9 +645,7 @@ function Projects({ accent }) {
               style={filter === f.key ? { "--accent": accent } : {}}
             >
               {f.label}
-              <span className="chip-count">
-                {f.key === "all" ? PROJECTS.length : PROJECTS.filter(p => p.tags.includes(f.key)).length}
-              </span>
+              <span className="chip-count">{countFor(f.key)}</span>
             </button>
           ))}
         </div>
@@ -641,6 +686,13 @@ function Projects({ accent }) {
           </article>
         ))}
       </div>
+      {filter === "featured" && (
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "24px" }}>
+          <button type="button" className="btn ghost" onClick={() => setFilter("all")}>
+            show all {PROJECTS.length} projects →
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -678,8 +730,8 @@ const TIMELINE = [
     body: "A personal budget planner I actually use, built to demonstrate engineering maturity: a service layer the API and the AI assistant both call, an intent router over NL-add / spending Q&A / insights, and per-call AI observability (tokens, latency, cost) with persisted chat history. Deliberately no LangGraph or vector DB — I wrote up why in the README. React + FastAPI + async SQLAlchemy + Alembic, Groq/Gemini/HF behind a factory, 34 tests and CI, deployed on Vercel + Render + Neon."
   },
   {
-    when: "now", title: "Self-healing locators + intent-based tests",
-    body: "Making agents cheaper and more trustworthy — model routing + cost tracking across OpenAI/Claude/Groq, evals on every verdict, and describing a test in English so it survives UI rewrites. Open-sourcing pieces as they harden.", current: true
+    when: "now", title: "QualiBrix Performance Agent + Graph RAG",
+    body: "Developing an AI-driven Performance Agent for Feuji's QualiBrix platform using Python, LangGraph, and k6 (load-test planning, script generation, execution, and diagnostic reporting), alongside Graph RAG services (KūzuDB, FastAPI) that ground AI test generation in verified project context.", current: true
   },
 ];
 
@@ -712,10 +764,10 @@ function Journey({ accent }) {
 // ──────────────────────────────────────────────────────────────────────
 function Now({ accent }) {
   const items = [
-    { tag: "building", text: "qa-engine — 11-agent LangGraph pipeline: story → executed, self-healing browser test" },
-    { tag: "shipping", text: "diagnostician — read-only agent that triages CI failures into bug / broken-test / flaky / env" },
-    { tag: "tinkering", text: "multi-model compare tool — OpenAI vs Claude vs Groq with live token + cost tracking" },
-    { tag: "studying", text: "LangGraph persistence + model routing across providers" },
+    { tag: "building", text: "Performance Agent (QualiBrix / PerfAgent) — LangGraph + k6 pipeline: plan → generate → execute → diagnose" },
+    { tag: "shipping", text: "Graph RAG & multi-agent QA workflows (qa-engine, diagnostician) with evals on every verdict" },
+    { tag: "automating", text: "k6 performance suites, Playwright end-to-end frameworks, and Appium + BrowserStack mobile coverage" },
+    { tag: "studying", text: "LangGraph persistence, Graph RAG (KūzuDB), and model routing across providers" },
     { tag: "reading", text: "“Building Effective Agents” — Anthropic" },
   ];
   return (
@@ -748,14 +800,24 @@ function Now({ accent }) {
 // ──────────────────────────────────────────────────────────────────────
 const EXPERIENCE = [
   {
+    role: "SDET · AI Quality Engineering",
+    company: "Feuji · QualiBrix (AI Test Automation Platform)",
+    span: "2026 — Present",
+    bullets: [
+      "Developing a Performance Agent for Feuji's QualiBrix platform using Python, LangGraph, and k6 to automate load-test planning, script generation, execution, and diagnostic reporting.",
+      "Contributed as part of the engineering team to a Graph RAG service (KūzuDB, FastAPI, PostgreSQL) that enriches Jira story context with verified knowledge-graph information for AI test generation.",
+      "Supported testing and troubleshooting across platform services, including investigation of multi-tenant architecture issues and defect identification and resolution.",
+    ]
+  },
+  {
     role: "Performance & QA Automation Engineer",
     company: "Feuji · OnTrac (Logistics & Transportation)",
     span: "2024 — Present",
     bullets: [
-      "Designed and executed the performance testing strategy with k6, holding system stability through peak holiday traffic (~2.5× normal load).",
-      "Migrated legacy WebLOAD performance tests to the open-source k6 CLI, eliminating commercial licensing costs and modernizing the framework.",
-      "Integrated the k6 suite with Azure DevOps pipelines for CI/CD execution and Grafana dashboards for real-time monitoring and trend analysis.",
-      "Built an end-to-end Pytest framework covering UI flows + database validation across 4 service modules; PR-gated CI cut manual regression ~60%.",
+      "Worked with the performance engineering team to plan and execute k6 tests for peak-traffic readiness, validating system stability at ~2.5× normal load.",
+      "Contributed to migrating legacy WebLOAD scenarios to the open-source k6 CLI and integrating k6 suites with Azure DevOps pipelines and Grafana dashboards.",
+      "Worked with the QA team on Pytest end-to-end UI and database validation across 4 service modules, along with mobile automation coverage using Appium and BrowserStack.",
+      "Contributed to Azure DevOps PR-gated automation pipelines, helping reduce manual regression effort by ~60%.",
     ]
   },
   {
@@ -763,19 +825,19 @@ const EXPERIENCE = [
     company: "Feuji · LeaseLock (FinTech / Insurance)",
     span: "2023 — 2024",
     bullets: [
-      "Architected UTAF (Unified Test Automation Framework) standardising UI, API, and DB testing across teams — adopted by 3 squads.",
-      "Built reusable, modular components covering end-to-end policy and underwriting workflows.",
-      "Wired suites into CircleCI with automated failure reporting and nightly summaries; lifted coverage ~50% with fewer flaky failures.",
+      "Collaborated with the automation team on the Unified Test Automation Framework (UTAF) covering UI, API, and database testing.",
+      "Worked on modular Playwright and Selenium components for end-to-end policy and underwriting workflows.",
+      "Contributed to CircleCI integration for daily and nightly suite execution and automated reporting, helping improve coverage by ~50% while reducing flaky failures.",
     ]
   },
   {
     role: "QA Automation Engineer",
     company: "Feuji · Encore (Event Management)",
-    span: "2022 — 2023",
+    span: "2023",
     bullets: [
-      "Developed and maintained BDD automation in Cucumber for event-management workflows (hotels, infrastructure, services).",
-      "Authored cross-browser suites running on Chrome, Firefox, Safari, and Edge in parallel.",
-      "Collaborated in Agile ceremonies and partnered with developers on shift-left QA practices.",
+      "Worked with the QA team to develop and maintain Cucumber BDD and Selenium automation for event-management workflows.",
+      "Contributed to cross-browser automation execution across Chrome, Firefox, Safari, and Edge.",
+      "Collaborated with developers and QA team members in Agile ceremonies and shift-left testing practices.",
     ]
   },
 ];
@@ -816,7 +878,7 @@ function Contact({ accent }) {
           <h3>Have an interesting QA-meets-AI problem?</h3>
           <p>
             I'm most useful where automation meets reasoning — agent-driven testing,
-            self-healing suites, eval pipelines for LLM features. Drop a note.
+            performance engineering, Graph RAG, and eval pipelines for LLM features. Drop a note.
           </p>
           <div className="contact-links">
             <a href="mailto:karthikrasamsetti@gmail.com" className="cl">
@@ -827,9 +889,9 @@ function Contact({ accent }) {
               <span className="cl-k">github</span>
               <span className="cl-v">@karthikrasamsetti</span>
             </a>
-            <a href="https://www.linkedin.com/in/karthik-rasamsetti-29450319b" target="_blank" rel="noreferrer" className="cl">
+            <a href="https://www.linkedin.com/in/karthik-rasamsetti" target="_blank" rel="noreferrer" className="cl">
               <span className="cl-k">linkedin</span>
-              <span className="cl-v">/in/karthikrasamsetti</span>
+              <span className="cl-v">/in/karthik-rasamsetti</span>
             </a>
             <a href="./Karthik_Rasamsetti_Resume.pdf" target="_blank" rel="noreferrer" className="cl">
               <span className="cl-k">resume</span>
@@ -904,6 +966,7 @@ function Nav({ accent }) {
           <a href="#projects">projects</a>
           <a href="#ai">ai journey</a>
           <a href="#now">now</a>
+          <a href="#experience">experience</a>
           <a href="#contact">contact</a>
         </div>
         <button
@@ -940,7 +1003,7 @@ function Footer() {
         <span className="footer-sep">·</span>
         <span>handcrafted in Hyderabad</span>
         <span className="footer-sep">·</span>
-        <span>v1.0.0</span>
+        <span>v1.1.0</span>
       </div>
     </footer>
   );
@@ -1007,13 +1070,16 @@ function App() {
   const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const accent = tweaks.accent;
 
-  // Resolve the hero widget. "random" picks one of the three once per page load
-  // (stable for the session via useMemo, so it doesn't flicker on re-render,
-  // but a fresh visit / refresh shows a different one).
-  const resolvedVariant = useMemo(() => {
+  const [activeVariant, setActiveVariant] = useState(() => {
     if (tweaks.heroVariant && tweaks.heroVariant !== "random") return tweaks.heroVariant;
     const options = ["test-runner", "agent", "perf"];
     return options[Math.floor(Math.random() * options.length)];
+  });
+
+  useEffect(() => {
+    if (tweaks.heroVariant && tweaks.heroVariant !== "random") {
+      setActiveVariant(tweaks.heroVariant);
+    }
   }, [tweaks.heroVariant]);
 
   useEffect(() => {
@@ -1027,7 +1093,7 @@ function App() {
     <div className="app">
       <Nav accent={accent} />
       <main>
-        <Hero accent={accent} variant={resolvedVariant} />
+        <Hero accent={accent} variant={activeVariant} onSelectVariant={setActiveVariant} />
         <About />
         <Skills accent={accent} />
         <Projects accent={accent} />
